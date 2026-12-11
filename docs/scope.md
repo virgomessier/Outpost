@@ -31,7 +31,8 @@ Telegram bot that the administrator uses to control Outpost.
 Besides deploying the architecture, the workflow must perform a basic security setup
 on the managed node:
 
-- Create a new `deploy-user` account in the sudo group
+- Create a new `deploy-user` account
+- Set `NOPASSWD:ALL` in `/etc/sudoers.d/` to provide `sudo` without entering a password
 - Set `PermitRootLogin prohibit-password` and disable password authentication: SSH key authentication only
 - Close every port that is not required; open only the ports needed for SSH and Xray
 - Set correct permissions on directories and executable files
