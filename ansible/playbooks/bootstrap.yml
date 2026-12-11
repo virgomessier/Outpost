@@ -18,3 +18,10 @@
           outpost_var: 'OUTPOST_SSH_PRIVATE_KEY_FILE'
       loop_control:
         label: "{{ item.outpost_var }}"
+
+    - name: Create user {{ deploy_user }}
+      ansible.builtin.user:
+        name: "{{ deploy_user }}"
+        password_lock: true
+        shell: /bin/bash
+        state: present
