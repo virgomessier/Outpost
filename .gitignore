@@ -2,4 +2,5 @@
 .claude
 .env
 .envrc
+.ansible
 ansible/collections
