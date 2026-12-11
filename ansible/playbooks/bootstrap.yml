@@ -1,0 +1,20 @@
+---
+# ==========================================
+# This is the only play that runs as `root`, every task added here also runs as `root`.
+# ==========================================
+- name: Bootstrap
+  hosts: managed_nodes
+  remote_user: root
+  gather_facts: false
+  tasks:
+    - name: Check the correct value in .env variables
+      ansible.builtin.assert:
+        that: "item.ansible_var | length > 0"
+        fail_msg: "Your {{ item.outpost_var }} variable is empty! Add this variable in .env and GitHub Secrets."
+      loop:
+        - ansible_var: "{{ ansible_host }}"
+          outpost_var: 'OUTPOST_HOST'
+        - ansible_var: "{{ ansible_ssh_private_key_file }}"
+          outpost_var: 'OUTPOST_SSH_PRIVATE_KEY_FILE'
+      loop_control:
+        label: "{{ item.outpost_var }}"
