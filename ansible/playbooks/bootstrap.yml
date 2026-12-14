@@ -35,7 +35,7 @@
         key: "{{ outpost_ssh_public_key }}"
         exclusive: true
 
-    - name: Allow {{ deploy_user }} to run sudo without a password
+    - name: Allow sudo without a password for {{ deploy_user }}
       ansible.builtin.copy:
         dest: "/etc/sudoers.d/99-all-nopasswd-{{ deploy_user }}"
         content: "{{ deploy_user }} ALL=(ALL) NOPASSWD:ALL\n"
